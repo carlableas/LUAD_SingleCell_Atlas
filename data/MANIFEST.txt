@@ -1,0 +1,30 @@
+# Disponibilidad de Datos
+
+Debido a las limitaciones de tamaño de archivo de GitHub (100MB), los archivos de datos crudos (raw data) y los objetos Seurat procesados (.rds) no se incluyen en este repositorio.
+
+Para reproducir el análisis, es necesario descargar los datasets desde los repositorios públicos originales listados a continuación:
+
+### 1. Datasets de Referencia Integrados (Prazanowska y Lim, 2023)
+   - **Datasets:** GSE131907, GSE136246, GSE148071 y GSE127465
+   - **Fuente:** Figshare
+   - **Enlace:** https://figshare.com/collections/An_integrated_single-cell_transcriptomic_dataset_for1_non-small_cell_lung_cancer/6222221/3
+
+### 2. Dataset de Referencia Adicional (Onder et al. 2025)
+   - **Dataset:** E-MTAB-13710
+   - **Fuente:** Figshare
+   - **Enlace:** https://doi.org/10.6084/m9.figshare.26827640
+   - **Nota:** Este dataset se integró con los cuatro anteriores para construir el atlas de referencia.
+
+### 3. Dataset de Validación (De Zuani et al. 2024)
+   - **Dataset:** E-MTAB-13526
+   - **Fuente:** BioStudies
+   - **Enlace:** https://www.ebi.ac.uk/biostudies/studies/E-MTAB-13526
+   - **Nota:** Este dataset se utilizó como conjunto de validación independiente.
+
+## Instrucciones de Estructura
+
+Una vez descargados los archivos:
+1. Colocar los archivos crudos en el directorio `data/raw/`.
+2. Colocar los objetos procesados (una vez generados por los scripts) en el directorio `data/processed/`.
+
+

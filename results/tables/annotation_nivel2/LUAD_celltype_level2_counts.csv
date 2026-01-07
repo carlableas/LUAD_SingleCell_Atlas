@@ -1,0 +1,12 @@
+"Cell_Cluster_level1","Cell_Cluster_level2","n"
+"Endothelial","Endothelial_capillary",2917
+"Endothelial","Endothelial_vascular",842
+"Fibroblast","Fibroblast",3922
+"Fibroblast","Myofibroblast",2388
+"Immune","B_cells",4110
+"Immune","Myeloid",776
+"Immune","NK_cells",960
+"Immune","T_cells",10576
+"Tumor_Epithelial","Tumor_Basal_like",600
+"Tumor_Epithelial","Tumor_Epithelial",8994
+"Tumor_Epithelial","Tumor_Inflammatory",80

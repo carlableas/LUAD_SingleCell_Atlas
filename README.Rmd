@@ -1,0 +1,50 @@
+
+# Atlas Transcriptómico Unicelular de Adenocarcinoma de Pulmón (LUAD)
+
+Este repositorio contiene el código fuente utilizado para el Trabajo Final de Máster (TFM): **"Construcción de un atlas transcriptómico unicelular (scRNA-seq) integrado de adenocarcinoma de pulmón"**.
+
+**Autor:** Carla Bernal Espinoza  
+**Máster:** Bioinformática y Bioestadística (UOC/UB)  
+**Fecha:** Enero 2026
+
+## Descripción
+El proyecto consiste en el reanálisis e integración de múltiples datasets públicos de scRNA-seq de LUAD, utilizando Seurat y Harmony, con el objetivo de construir un atlas transcriptómico unicelular integrado y realizar una anotación celular jerárquica.
+
+## Estructura del Repositorio
+
+El flujo de trabajo se divide en los siguientes scripts (carpeta `scripts/`):
+
+* **Preprocesamiento y Control de Calidad (QC):**
+  * `01_setup.R`: Configuración del entorno y carga de librerías.
+  * `02_data_preparation_Prazanowska.R` y `03_data_preintegration_Prazanowska.R`: Limpieza y normalización del dataset de referencia Prazanowska.
+  * `04_data_preparation_Onder.R` y `05_data_preintegration_Onder.R`: Limpieza y normalización del dataset reciente Onder.
+  * `07_data_preparation_DeZuani.R`, `08_data_preparation_DeZuani_2.R` y `09_data_preintegration_DeZuani.R`: Preparación del dataset de validación externa.
+
+* **Integración:**
+  * `06_Integration_Onder_Prazanowska.R`: Integración de los datasets de referencia.
+
+* **Anotación Celular:**
+  * `10_annotation_nivel1_markers.R`: Identificación de marcadores y anotación de linajes principales (Nivel 1).
+  * `11_annotation_nivel2_markers.R`: Subclustering y anotación fina de subtipos celulares (Nivel 2).
+
+* **Validación:**
+  * `12_validation.R`: Proyección del dataset de DeZuani sobre el atlas integrado para evaluar la robustez de las anotaciones.
+
+Además, los resultados se organizan en:
+* `results/figures/`: Gráficos generados (UMAP, DotPlots, Heatmaps).
+* `results/tables/`: Tablas de marcadores y conteos celulares (`annotation_nivel1/`, `annotation_nivel2/`, `validation/`).
+
+## Requisitos y Dependencias
+
+El análisis se realizó con **R version 4.5.2**. Las principales librerías utilizadas son:
+- Seurat (v5.3.1)
+- Harmony
+- dplyr
+- ggplot2
+- stringr
+
+## Cómo ejecutar el código
+
+1. Clonar el repositorio.
+2. Descargar los datasets públicos (referencias en el manuscrito) y colocarlos en la carpeta `data/`.
+3. Ejecutar los scripts en orden secuencial (del 01 al 12).
